@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Hair Labs B2B Email Strategy & AI Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; 
+            color: #1c1917; 
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e7e5e4;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #d97706;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #b45309;
+            transform: translateY(-1px);
+        }
+        .btn-primary:disabled {
+            background-color: #d6d3d1;
+            cursor: not-allowed;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #d97706;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #d97706;
+            color: #d97706;
+            font-weight: 600;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Professional - Stone/Amber -->
+    <!-- Application Structure Plan: Dashboard + AI Sandbox. 
+         The dashboard provides context and benchmarks. 
+         The Lab section allows user-input analysis and dynamic rewriting using the Gemini API. -->
+    <!-- Visualization & Content Choices: 
+         - Bar Chart (KPIs)
+         - Radar Chart (Value Pillars)
+         - AI Analysis Response (Dynamic JSON-to-HTML)
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="p-4 md:p-8 max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <header class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-bold text-stone-900 tracking-tight">Professional Hair Labs <span class="text-amber-600 font-light">Growth Hub</span></h1>
+            <p class="text-stone-500 mt-2 text-lg">B2B Strategy, Analytics & AI Email Optimizer</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-3">
+            <div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-stone-200">
+                <span class="block text-xs text-stone-400 uppercase font-bold">Industry</span>
+                <span class="font-semibold text-stone-800">Hair & Beauty B2B</span>
+            </div>
+        </div>
+    </header>
+
+  
+
+    <!-- AI Content Lab (NEW) -->
+    <section id="ai-lab" class="mb-16">
+        <div class="flex items-center gap-3 mb-6 border-b border-stone-200 pb-2">
+            <h2 class="text-2xl font-bold text-stone-800">AI Content Lab</h2>
+            <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded-full font-bold">POWERED BY GEMINI</span>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Input Area -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="card p-6">
+                    <label class="block text-sm font-bold text-stone-700 mb-2 uppercase">Paste Your Draft Email</label>
+                    <textarea id="emailInput" rows="12" class="w-full p-4 border border-stone-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm text-stone-800 leading-relaxed" placeholder="Hi [Name], I'm writing to tell you about our wig glue..."></textarea>
+                    
+                    <div class="mt-4 flex items-center justify-between">
+                        <p class="text-xs text-stone-500">Targeting: Salon Owners & Independent Stylists</p>
+                        <button id="optimizeBtn" onclick="analyzeEmail()" class="btn-primary flex items-center gap-2">
+                            <span>Optimize & Rewrite</span>
+                            <div id="btnLoader" class="loader hidden"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error Box (Hidden by default) -->
+                <div id="errorBox" class="hidden p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm"></div>
+            </div>
+
+            <!-- Analysis & Results Area -->
+            <div class="lg:col-span-7">
+                <div id="resultsPlaceholder" class="card p-12 h-full flex flex-col items-center justify-center text-center text-stone-400">
+                    <div class="text-5xl mb-4">✨</div>
+                    <p class="text-lg font-medium">Ready to analyze your outreach.</p>
+                    <p class="text-sm">Paste your draft on the left to get a professional B2B breakdown.</p>
+                </div>
+
+                <!-- Actual Results (Hidden by default) -->
+                <div id="resultsArea" class="hidden space-y-6">
+                    <!-- Findings -->
+                    <div class="card p-6 bg-amber-50 border-amber-200">
+                        <h4 class="font-bold text-amber-800 text-xs uppercase tracking-widest mb-3">Professional Analysis</h4>
+                        <div id="analysisFindings" class="grid grid-cols-2 gap-4 text-sm">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Options Tabs -->
+                    <div class="card overflow-hidden">
+                        <div class="flex border-b border-stone-200 bg-stone-50">
+                            <button onclick="showOption(1)" id="tab-1" class="active-tab px-6 py-4 text-sm font-medium focus:outline-none">Option 1: Professional</button>
+                            <button onclick="showOption(2)" id="tab-2" class="px-6 py-4 text-sm font-medium text-stone-500 focus:outline-none border-transparent">Option 2: Value-Hook</button>
+                        </div>
+                        <div class="p-6">
+                            <div id="optionContent" class="text-stone-800 leading-relaxed text-sm">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fixed Footer Info -->
+    <footer class="text-center text-stone-400 text-xs py-8 border-t border-stone-200">
+        Professional Hair Labs & Professional Hair Labs Branding Guidelines Applied. Proprietary B2B Logic.
+    </footer>
+
+    <script>
+        const apiKey = ""; // Provided by environment
+
+        // Initial Data for Charts
+        function initCharts() {
+            new Chart(document.getElementById('kpiChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Standard Open', 'Optimized Open', 'Standard Reply', 'Optimized Reply'],
+                    datasets: [{
+                        label: 'Rate %',
+                        data: [18, 38, 1.2, 5.5],
+                        backgroundColor: ['#e7e5e4', '#d97706', '#e7e5e4', '#d97706'],
+                        borderRadius: 4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('valueRadarChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['Scalp Health', 'Hold Strength', 'Ease of Use', 'Social Proof', 'Profit Margin'],
+                    datasets: [{
+                        label: 'Professional Hair Labs',
+                        data: [98, 92, 85, 90, 80],
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // AI Logic
+        let currentOptions = null;
+
+        async function analyzeEmail() {
+            const input = document.getElementById('emailInput').value.trim();
+            const btn = document.getElementById('optimizeBtn');
+            const loader = document.getElementById('btnLoader');
+            const errorBox = document.getElementById('errorBox');
+            
+            if (!input) return;
+
+            // Reset UI
+            btn.disabled = true;
+            loader.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+
+            const systemPrompt = `You are a B2B Email Marketing Expert for Professional Hair Labs. 
+            The company creates Professional Hair Labs wig adhesives. 
+            Key values: Safety (non-toxic), Reliability (4+ week hold), Scalp Health, and Professional Reputation.
+            
+            Analyze the user's provided email draft and return a structured JSON response with:
+            1. 'analysis': Object with keys 'pros', 'cons', 'hook_score' (1-100), 'clarity_score' (1-100).
+            2. 'option1': { subject: string, body: string, strategy: string } - A direct, professional version.
+            3. 'option2': { subject: string, body: string, strategy: string } - A hook-heavy, benefit-driven version.
+            
+            Keep the tone professional yet approachable. Focus on the 'Professional Hair Labs' authority. 
+            Use [Name] as the placeholder. 
+            Return ONLY JSON.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Draft to analyze:\n\n${input}` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { 
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            analysis: {
+                                type: "OBJECT",
+                                properties: {
+                                    pros: { type: "STRING" },
+                                    cons: { type: "STRING" },
+                                    hook_score: { type: "NUMBER" },
+                                    clarity_score: { type: "NUMBER" }
+                                }
+                            },
+                            option1: {
+                                type: "OBJECT",
+                                properties: { subject: { type: "STRING" }, body: { type: "STRING" }, strategy: { type: "STRING" } }
+                            },
+                            option2: {
+                                type: "OBJECT",
+                                properties: { subject: { type: "STRING" }, body: { type: "STRING" }, strategy: { type: "STRING" } }
+                            }
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const data = JSON.parse(result.candidates[0].content.parts[0].text);
+                
+                renderResults(data);
+            } catch (err) {
+                errorBox.innerText = "Connection failed. Please check your text and try again.";
+                errorBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                loader.classList.add('hidden');
+            }
+        }
+
+        async function fetchWithRetry(url, options, retries = 5, backoff = 1000) {
+            try {
+                const res = await fetch(url, options);
+                if (!res.ok) throw new Error();
+                return res;
+            } catch (err) {
+                if (retries > 0) {
+                    await new Promise(r => setTimeout(r, backoff));
+                    return fetchWithRetry(url, options, retries - 1, backoff * 2);
+                }
+                throw err;
+            }
+        }
+
+        function renderResults(data) {
+            currentOptions = data;
+            document.getElementById('resultsPlaceholder').classList.add('hidden');
+            document.getElementById('resultsArea').classList.remove('hidden');
+
+            const findings = document.getElementById('analysisFindings');
+            findings.innerHTML = `
+                <div class="bg-white p-3 rounded shadow-sm">
+                    <p class="font-bold text-green-700 mb-1">PROS</p>
+                    <p class="text-xs text-stone-600">${data.analysis.pros}</p>
+                </div>
+                <div class="bg-white p-3 rounded shadow-sm">
+                    <p class="font-bold text-red-700 mb-1">CONS</p>
+                    <p class="text-xs text-stone-600">${data.analysis.cons}</p>
+                </div>
+                <div class="bg-white p-3 rounded shadow-sm">
+                    <p class="font-bold text-stone-400 mb-1">HOOK</p>
+                    <p class="text-lg font-bold">${data.analysis.hook_score}%</p>
+                </div>
+                <div class="bg-white p-3 rounded shadow-sm">
+                    <p class="font-bold text-stone-400 mb-1">CLARITY</p>
+                    <p class="text-lg font-bold">${data.analysis.clarity_score}%</p>
+                </div>
+            `;
+
+            showOption(1);
+        }
+
+        function showOption(num) {
+            const opt = currentOptions[`option${num}`];
+            const content = document.getElementById('optionContent');
+            
+            // Tab styling
+            document.getElementById('tab-1').className = num === 1 ? 'active-tab px-6 py-4 text-sm font-medium focus:outline-none' : 'px-6 py-4 text-sm font-medium text-stone-500 focus:outline-none';
+            document.getElementById('tab-2').className = num === 2 ? 'active-tab px-6 py-4 text-sm font-medium focus:outline-none' : 'px-6 py-4 text-sm font-medium text-stone-500 focus:outline-none';
+
+            content.innerHTML = `
+                <div class="mb-4 p-3 bg-stone-100 rounded text-xs border border-stone-200">
+                    <strong class="text-stone-500">Subject Line:</strong> ${opt.subject}
+                </div>
+                <div class="whitespace-pre-wrap mb-6">${opt.body}</div>
+                <div class="p-3 bg-amber-50 rounded text-xs italic border border-amber-100 text-stone-600">
+                    <strong>Strategy Note:</strong> ${opt.strategy}
+                </div>
+            `;
+        }
+
+        window.onload = initCharts;
+    </script>
+</body>
+</html>
